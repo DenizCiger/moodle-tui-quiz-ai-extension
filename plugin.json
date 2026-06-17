@@ -1,0 +1,50 @@
+{
+  "id": "quiz-ai-extension",
+  "name": "Quiz AI Extension",
+  "version": "0.2.0",
+  "entry": "plugin.js",
+  "permissions": [
+    "quiz_read_current_question",
+    "quiz_write_answers",
+    "network",
+    "secrets_read_plugin",
+    "ui_show_panel"
+  ],
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "gemini_api_key": {
+        "type": "string",
+        "format": "secret",
+        "default": "",
+        "description": "Gemini API key used for quiz answer filling."
+      },
+      "gemini_model": {
+        "type": "string",
+        "enum": [
+          "gemini-2.5-flash-lite",
+          "gemini-2.5-flash",
+          "gemma-4-26b-a4b-it"
+        ],
+        "default": "gemini-2.5-flash-lite",
+        "description": "Gemini model used for AI answer filling."
+      }
+    }
+  },
+  "contributes": {
+    "quiz_actions": [
+      {
+        "id": "study_help",
+        "title": "AI Study Help",
+        "description": "Explain the current question and provide hints without filling quiz answers."
+      },
+      {
+        "id": "fill_answers",
+        "title": "AI Fill Answer",
+        "description": "Auto-select or fill the answer for the current question using Gemini.",
+        "result_kind": "quiz_fill_answers",
+        "default_key": "F6"
+      }
+    ]
+  }
+}
